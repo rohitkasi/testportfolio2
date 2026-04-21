@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit K R | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-1: #020617;
+      --bg-2: #0f172a;
+      --bg-3: #111827;
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --border: rgba(255,255,255,0.10);
+      --card: rgba(255,255,255,0.08);
+      --card-strong: rgba(15, 23, 42, 0.72);
+      --pink: #e879f9;
+      --cyan: #67e8f9;
+      --amber: #fbbf24;
+      --violet: #8b5cf6;
+      --shadow: 0 24px 80px rgba(0,0,0,0.32);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max-width: 1240px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(168,85,247,0.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(34,211,238,0.18), transparent 22%),
+        radial-gradient(circle at bottom, rgba(249,115,22,0.16), transparent 26%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(232,121,249,0.10), rgba(103,232,249,0.10), rgba(251,191,36,0.10));
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+
+    .hero-content {
+      padding: 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,121,249,0.32);
+      background: rgba(232,121,249,0.10);
+      color: #f5d0fe;
+      padding: 12px 18px;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      margin-top: 24px;
+      font-size: clamp(2.6rem, 5vw, 4.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 860px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--pink), var(--cyan), #fcd34d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p.lead {
+      margin-top: 22px;
+      max-width: 760px;
+      font-size: 1.14rem;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .stats {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+    }
+
+    .stat-card.pink { background: linear-gradient(135deg, rgba(217,70,239,0.22), rgba(217,70,239,0.04)); }
+    .stat-card.cyan { background: linear-gradient(135deg, rgba(34,211,238,0.22), rgba(34,211,238,0.04)); }
+    .stat-card.amber { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(245,158,11,0.04)); }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-label {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      min-height: 100%;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 520px;
+    }
+
+    .hero-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2,6,23,0.95), rgba(2,6,23,0.2), transparent);
+    }
+
+    .about-card {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 32px;
+      z-index: 2;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(2,6,23,0.52);
+      padding: 24px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .about-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d946ef, #22d3ee);
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+      flex-shrink: 0;
+    }
+
+    .mini-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #a5f3fc;
+      margin-bottom: 4px;
+    }
+
+    .about-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .about-card p {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .two-col {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .equal-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .section-card {
+      border-radius: var(--radius-xl);
+      padding: 32px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+    }
+
+    .pill.violet { border: 1px solid rgba(139,92,246,0.24); background: rgba(139,92,246,0.12); color: #ddd6fe; }
+    .pill.cyan { border: 1px solid rgba(34,211,238,0.24); background: rgba(34,211,238,0.12); color: #a5f3fc; }
+    .pill.amber { border: 1px solid rgba(251,191,36,0.24); background: rgba(251,191,36,0.12); color: #fde68a; }
+    .pill.rose { border: 1px solid rgba(251,113,133,0.24); background: rgba(251,113,133,0.12); color: #fecdd3; }
+
+    .stack { display: grid; gap: 18px; }
+
+    .edu-item,
+    .achievement-item,
+    .hobby-item,
+    .project-card {
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.56);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    }
+
+    .edu-item {
+      padding: 22px;
+    }
+
+    .edu-head,
+    .hobby-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .gradient-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+    }
+
+    .g-violet { background: linear-gradient(135deg, #8b5cf6, #d946ef); }
+    .g-amber { background: linear-gradient(135deg, #f59e0b, #f97316); }
+    .g-cyan { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+    .g-rose { background: linear-gradient(135deg, #ec4899, #fb7185); }
+    .g-indigo { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+
+    .item-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .item-subtitle {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .item-note {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--soft);
+    }
+
+    .projects-grid { display: grid; gap: 20px; }
+
+    .project-image-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.05);
+    }
+
+    .project-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2,6,23,0.96), rgba(2,6,23,0.28), transparent);
+    }
+
+    .project-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(2,6,23,0.52);
+      backdrop-filter: blur(8px);
+      color: white;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .project-body {
+      padding: 22px;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .project-desc {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--soft);
+    }
+
+    .achievement-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 22px;
+    }
+
+    .achievement-dot {
+      width: 14px;
+      height: 14px;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      box-shadow: 0 8px 20px rgba(249,115,22,0.35);
+      flex-shrink: 0;
+    }
+
+    .achievement-item p,
+    .hobby-item p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .hobby-item {
+      padding: 22px;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(217,70,239,0.14), rgba(34,211,238,0.14), rgba(245,158,11,0.14));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+    footer h3 {
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    footer p {
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .two-col,
+      .equal-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(var(--max-width), calc(100% - 28px));
+        padding-top: 18px;
+      }
+
+      .hero-content,
+      .section-card {
+        padding: 22px;
+      }
+
+      .about-card {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding: 18px;
+      }
+
+      .stats,
+      .hobbies-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero glass">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">✦ Portfolio</div>
+          <h1>
+            Building products with
+            <span class="gradient-text">creativity, structure, and future-focused thinking</span>
+          </h1>
+          <p class="lead">
+            I’m <strong>Rohit K R</strong> — a Game Producer, Project Manager, and AI enthusiast who enjoys shaping digital experiences, leading teams, and turning ideas into meaningful outcomes.
+          </p>
+
+          <div class="stats">
+            <div class="stat-card pink">
+              <div class="stat-value">10+</div>
+              <div class="stat-label">Years of industry experience</div>
+            </div>
+            <div class="stat-card cyan">
+              <div class="stat-value">Gaming + IT</div>
+              <div class="stat-label">Cross-domain delivery exposure</div>
+            </div>
+            <div class="stat-card amber">
+              <div class="stat-value">AI Ready</div>
+              <div class="stat-label">Exploring automation and GenAI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1200&q=80" alt="Creative workspace" />
+          <div class="about-card">
+            <div class="about-head">
+              <div class="icon-badge">💼</div>
+              <div>
+                <div class="mini-label">About Me</div>
+                <div class="about-title">Producer • Builder • Learner</div>
+              </div>
+            </div>
+            <p>
+              I began my journey in gaming and evolved into a professional who connects creativity, production, people, and process. Today, I’m deeply interested in AI, product thinking, and practical innovation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-grid two-col">
+      <div class="section-card glass">
+        <div class="section-head">
+          <h2 class="section-title">Education</h2>
+          <span class="pill violet">Learning Journey</span>
+        </div>
+
+        <div class="stack">
+          <article class="edu-item">
+            <div class="edu-head">
+              <div class="gradient-icon g-violet">🎓</div>
+              <div>
+                <h3 class="item-title">B.Sc. in Mathematics</h3>
+                <p class="item-subtitle">Academic foundation in analytical thinking and problem-solving</p>
+              </div>
+            </div>
+            <p class="item-note">Built a strong base in logic, structure, and quantitative reasoning that later supported my work in project delivery, game design, and AI-driven thinking.</p>
+          </article>
+
+          <article class="edu-item">
+            <div class="edu-head">
+              <div class="gradient-icon g-amber">🏆</div>
+              <div>
+                <h3 class="item-title">Professional Certifications</h3>
+                <p class="item-subtitle">PSM I Certified Scrum Master • PMP Trained</p>
+              </div>
+            </div>
+            <p class="item-note">Strengthened expertise in Agile execution, stakeholder management, delivery planning, and cross-functional collaboration.</p>
+          </article>
+
+          <article class="edu-item">
+            <div class="edu-head">
+              <div class="gradient-icon g-cyan">🧠</div>
+              <div>
+                <h3 class="item-title">Continuous Learning</h3>
+                <p class="item-subtitle">AI Product Management • Data Analytics • Generative AI</p>
+              </div>
+            </div>
+            <p class="item-note">Actively expanding into AI, automation, analytics, and applied technology to build future-ready products and workflows.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-card glass">
+        <div class="section-head">
+          <h2 class="section-title">Projects</h2>
+          <span class="pill cyan">Selected Work</span>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80" alt="Game project" />
+              <div class="project-tag">🎮 Serious Game / Social Impact</div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Go Bro©</h3>
+              <p class="project-desc">Led production for a social-emotional learning mobile game created for the Game of Choice, Not Chance consortium led by Howard Delafield International. Focused on cross-functional coordination, delivery planning, and stakeholder alignment.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1626379953822-baec19c3accd?auto=format&fit=crop&w=1200&q=80" alt="Augmented reality project" />
+              <div class="project-tag">✨ Augmented Reality</div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AR Mobile Experiences</h3>
+              <p class="project-desc">Worked on AR-based mobile app concepts using Unity with marker-based interaction, animated 3D assets, and user-triggered experiences designed for engaging educational and branded use cases.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="Game design project" />
+              <div class="project-tag">🪄 Game Design / Production</div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Match-3 Narrative Game</h3>
+              <p class="project-desc">Developed a fantasy match-3 experience with worldbuilding, level-based narrative progression, character identity, and content planning designed to support long-term player engagement.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" alt="AI workflow project" />
+              <div class="project-tag">🤖 AI / Automation</div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AI-Driven Workflow and Product Experiments</h3>
+              <p class="project-desc">Explored AI integration across production pipelines, content systems, product photography workflows, and learning experiences with a focus on practical business use cases.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image-wrap">
+              <img class="project-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Brand and content project" />
+              <div class="project-tag">🎨 Personal Brand</div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Portfolio, Content, and Brand Experiments</h3>
+              <p class="project-desc">Built personal portfolio concepts, LinkedIn content strategies, blog direction, and niche brand ideas that combine creativity, communication, and digital product thinking.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-grid equal-col">
+      <div class="section-card glass">
+        <div class="section-head">
+          <h2 class="section-title">Achievements</h2>
+          <span class="pill amber">Highlights</span>
+        </div>
+
+        <div class="stack">
+          <article class="achievement-item"><div class="achievement-dot"></div><p>Part of the team behind Go Bro©, a published social-emotional learning game.</p></article>
+          <article class="achievement-item"><div class="achievement-dot"></div><p>Contributed to a project nominated at the Animators Guild India Fest 2024 for Best Character Design in an Animated Project.</p></article>
+          <article class="achievement-item"><div class="achievement-dot"></div><p>Managed multidisciplinary teams across design, development, art, testing, and delivery functions.</p></article>
+          <article class="achievement-item"><div class="achievement-dot"></div><p>Brought AI thinking into production workflows to improve efficiency and creative output.</p></article>
+          <article class="achievement-item"><div class="achievement-dot"></div><p>Built experience across gaming, project management, AI experimentation, and digital product execution.</p></article>
+        </div>
+      </div>
+
+      <div class="section-card glass">
+        <div class="section-head">
+          <h2 class="section-title">Hobbies</h2>
+          <span class="pill rose">Beyond Work</span>
+        </div>
+
+        <div class="hobbies-grid">
+          <article class="hobby-item">
+            <div class="hobby-head">
+              <div class="gradient-icon g-rose">🎮</div>
+              <div><h3 class="item-title">Gaming</h3></div>
+            </div>
+            <p class="item-note">Exploring mechanics, progression systems, and player experience.</p>
+          </article>
+
+          <article class="hobby-item">
+            <div class="hobby-head">
+              <div class="gradient-icon g-indigo">📚</div>
+              <div><h3 class="item-title">Philosophy</h3></div>
+            </div>
+            <p class="item-note">Reading and reflecting on deeper questions, meaning, and ideas.</p>
+          </article>
+
+          <article class="hobby-item">
+            <div class="hobby-head">
+              <div class="gradient-icon g-cyan">🚀</div>
+              <div><h3 class="item-title">AI Exploration</h3></div>
+            </div>
+            <p class="item-note">Learning emerging tools, workflows, and practical product applications.</p>
+          </article>
+
+          <article class="hobby-item">
+            <div class="hobby-head">
+              <div class="gradient-icon g-amber">✨</div>
+              <div><h3 class="item-title">Creative Writing</h3></div>
+            </div>
+            <p class="item-note">Writing ideas for content, brands, products, and concepts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <h3>Crafted with creativity, structure, and curiosity.</h3>
+      <p>A one-page portfolio that reflects my journey across gaming, project leadership, and the future of AI-powered work.</p>
+    </footer>
+  </main>
+</body>
+</html>
